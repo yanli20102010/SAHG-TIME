@@ -4,7 +4,7 @@
 <meta name="description" content="SAHG-TIME research calculator for deterioration risk and antibacterial initiation prioritisation in ICU patients. Local browser inference.">
 <title>SAHG-TIME | Antibacterial Initiation Assessment</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css?v=2">
 </head><body>
 <header class="site-header"><div class="container nav"><a href="#top" class="brand"><span class="brand-icon">T</span><span>SAHG-TIME</span></a><nav aria-label="Main"><a href="#calculator">Calculator</a><a href="data/SAHG_TIME_timeline_template.csv" download>CSV template</a><a href="input-guide.html">Input guide</a><span class="local"><i></i> Local processing</span></nav></div></header>
 <main id="top">
@@ -30,15 +30,17 @@
 <details class="fold"><summary>Precomputed landmark features <span id="raw-count" class="quiet-tag">0 / 25</span></summary>
 <p class="small">Enter original Step 03.1 values when available. Missing values remain missing and are handled by the frozen model. SOFA totals, complete-component scores and lower bounds are distinct. Do not infer unobserved components or use policy-lagged scores here.</p>
 <div class="field-grid advanced" id="raw-fields"></div></details>
+<p id="landmark-context" class="small context-message" role="status">Landmark features must correspond to the selected decision hour and history window.</p>
 </div>
 <div class="panel-section"><p class="section-label">2 · RECENT ICU MEASUREMENTS</p>
 <h4>Longitudinal timeline CSV</h4><p class="small">Include warning-model measurements and, for priority assessment, integer-hour policy rows. See the <a href="input-guide.html">input guide</a>.</p>
-<div id="dropzone" class="upload"><span class="upload-icon" aria-hidden="true">⇧</span><strong id="upload-title">Drop timeline CSV here</strong><p>Or choose a file. Required columns: time, measurement, value.</p><button type="button" class="btn secondary" id="choose-file">Choose CSV</button><input type="file" id="timeline-file" accept=".csv,text/csv" hidden><small id="file-info">No timeline loaded</small></div>
+<div id="dropzone" class="upload"><span class="upload-icon" aria-hidden="true">⇧</span><strong id="upload-title">Drop timeline CSV here</strong><p>Required columns: <code>time_from_icu_admission_hours</code>, <code>measurement</code>, <code>value</code>.</p><button type="button" class="btn secondary" id="choose-file">Choose CSV</button><input type="file" id="timeline-file" accept=".csv,text/csv" hidden><small id="file-info">No timeline loaded</small></div>
 <div class="link-row"><a href="data/SAHG_TIME_timeline_template.csv" download>Download template</a><a href="data/feature_dictionary.csv" download>Feature dictionary</a><button type="button" class="link-button" id="demo-btn" disabled>Load demo example</button></div>
 <details class="fold"><summary>Which measurements can I include?</summary><p class="small">Use canonical codes from the template or recognized clinical names. No automatic unit conversion is performed.</p><div id="measurement-list" class="measurement-list"></div></details>
 </div>
 <div class="panel-section form-bottom">
 <label class="check-row"><input type="checkbox" id="units_confirm"><span>I confirm the inputs use the original harmonized study units and supplied values are available at their recorded time. <a href="input-guide.html">Input requirements</a></span></label>
+<div id="quality-review" class="quality-warning" hidden><strong>Input quality review</strong><p id="quality-warning"></p><label class="check-row"><input type="checkbox" id="quality_confirm"><span>I have reviewed the original measurements and understand the limitations of this research estimate.</span></label></div>
 <button type="submit" class="btn primary run-btn" id="run-btn" disabled>Get SAHG-TIME assessment</button>
 <p id="validation" class="validation" role="status">Loading model assets…</p>
 </div>
@@ -53,12 +55,12 @@
 <details class="fold"><summary>Priority rule details</summary><dl class="key-values"><div><dt>Latest MAP in six completed bins</dt><dd id="map-last">—</dd></div><div><dt>Observed bins with MAP below 65</dt><dd id="map-below">—</dd></div><div><dt>SOFA-2 change over 24 h</dt><dd id="sofa-change">—</dd></div><div><dt>Worsening organ domains</dt><dd id="worsening">—</dd></div></dl></details>
 <p class="note">No additional prioritisation does not mean withholding antibiotics. A high priority is not a diagnosis of infection or an individual treatment-effect estimate.</p>
 </div>
-<div class="result-section"><h4>Input audit</h4><dl class="key-values"><div><dt>Observed model variables</dt><dd id="obs-vars">—</dd></div><div><dt>Selected events / eligible events</dt><dd id="obs-events">—</dd></div><div><dt>Provided landmark features</dt><dd id="obs-raw">—</dd></div><div><dt>Future rows excluded</dt><dd id="obs-future">—</dd></div></dl><button type="button" id="download-result" class="btn secondary wide">Download result audit JSON</button></div>
+<div class="result-section"><h4>Input audit</h4><dl class="key-values"><div><dt>Observed model variables</dt><dd id="obs-vars">—</dd></div><div><dt>Selected events / eligible events</dt><dd id="obs-events">—</dd></div><div><dt>Warning measurements · previous 6 h</dt><dd id="obs-recent6">—</dd></div><div><dt>Warning measurements · previous 24 h</dt><dd id="obs-recent24">—</dd></div><div><dt>Time since latest warning measurement</dt><dd id="obs-latest">—</dd></div><div><dt>Provided landmark features</dt><dd id="obs-raw">—</dd></div><div><dt>Values outside frozen clipping bounds</dt><dd id="obs-clipped">—</dd></div><div><dt>Future rows excluded</dt><dd id="obs-future">—</dd></div><div><dt>Blank rows ignored</dt><dd id="obs-blank">—</dd></div></dl><p id="result-quality" class="quality-warning" hidden></p><button type="button" id="download-result" class="btn secondary wide">Download result audit JSON</button></div>
 </div>
 </section></div>
 </section>
 <section class="container explanation"><div class="panel note-panel"><h3>How to interpret the assessment</h3><p>The warning model estimates deterioration risk, not infection probability. The targeted initiation policy uses two prespecified physiological domains in the untreated, SOFA-2 &gt;2, no-overt-shock-proxy population. The odds multiplier describes a stochastic research intervention rather than a binary prescribing rule.</p><p>Research use only. This implementation has been checked against an independent numerical reference; direct PyTorch parity and the upstream unit and landmark mapping require confirmation before clinical use.</p></div></section>
 </main>
 <footer><div class="container footer-row"><div><strong>SAHG-TIME</strong><small>Antibacterial initiation research calculator</small></div><div><a href="input-guide.html">Input guide</a><a href="data/SAHG_TIME_timeline_template.csv" download>CSV template</a></div></div></footer>
-<script type="module" src="assets/app.js"></script>
+<script type="module" src="assets/app.js?v=2"></script>
 </body></html>

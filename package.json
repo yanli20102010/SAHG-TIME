@@ -1,1 +1,8 @@
-{"name":"sahg-time-web","private":true,"type":"module","scripts":{"test":"node tests/selftest.mjs"}}
+{
+  "name": "sahg-time-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/selftest.mjs && node tests/input_quality.mjs && node tests/app_smoke.mjs"
+  }
+}
