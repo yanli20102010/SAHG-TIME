@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SAHG-TIME research calculator for deterioration risk and antibacterial initiation prioritisation in ICU patients. Local browser inference.">
+<title>SAHG-TIME | Antibacterial Initiation Assessment</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head><body>
+<header class="site-header"><div class="container nav"><a href="#top" class="brand"><span class="brand-icon">T</span><span>SAHG-TIME</span></a><nav aria-label="Main"><a href="#calculator">Calculator</a><a href="data/SAHG_TIME_timeline_template.csv" download>CSV template</a><a href="input-guide.html">Input guide</a><span class="local"><i></i> Local processing</span></nav></div></header>
+<main id="top">
+<section class="hero"><div class="container hero-inner">
+<div><p class="eyebrow">DEEP LEARNING–ENABLED ANTIBACTERIAL INITIATION</p><h1>SAHG-TIME</h1><h2>Patient-level initiation assessment</h2><p class="hero-copy">Estimate dynamic deterioration risk and evaluate the prespecified clinical priority for antibacterial initiation using available ICU measurements.</p>
+<div class="hero-actions"><a class="btn primary" href="#calculator">Start assessment <span aria-hidden="true">↓</span></a><a class="btn secondary" href="data/SAHG_TIME_timeline_template.csv" download>Download CSV template</a></div><p class="privacy"><span aria-hidden="true">✓</span> Calculation runs in your browser. Do not enter patient identifiers.</p></div>
+<aside class="hero-visual" aria-label="Assessment workflow"><div class="hero-v-title">Assessment workflow</div><div class="workflow-item"><span class="workflow-icon">01</span><div><strong>Patient &amp; ICU history</strong><small>Clinical context and longitudinal events</small></div></div><div class="workflow-line"></div><div class="workflow-item"><span class="workflow-icon">02</span><div><strong>Calibrated warning model</strong><small>Deep ensemble + gradient boosting</small></div></div><div class="workflow-line"></div><div class="workflow-item final-step"><span class="workflow-icon">03</span><div><strong>Initiation priority</strong><small>Eligibility, clinical domains and policy</small></div></div></aside>
+</div></section>
+<section id="calculator" class="assessment container">
+<div class="section-heading"><div><p class="eyebrow">PATIENT ASSESSMENT</p><h2>Enter patient data</h2><p>Use the same harmonized values and definitions as the source study.</p></div><span id="runtime-status" class="status"><i></i> Loading frozen runtime…</span></div>
+<div class="calculator-layout">
+<form id="patient-form" class="panel input-panel" novalidate>
+<div class="panel-heading"><h3>Patient input</h3><p>Information available at the selected ICU decision time.</p></div>
+<div class="panel-section"><p class="section-label">1 · CURRENT PATIENT INFORMATION</p>
+<div class="field-grid">
+<label>Decision time after ICU admission<select id="decision_hour" required><option value="">Select</option></select><small>Hours since ICU admission</small></label>
+<label>Age (years)<input id="age" type="number" min="18" max="120" step="any" placeholder="e.g. 65" required></label>
+<label>Sex<select id="sex"><option value="unknown">Unknown</option><option value="male">Male</option><option value="female">Female</option></select></label>
+<label>Currently in ICU<select id="icu_status" required><option value="unknown">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+<label>Active mapped antibacterial regimen<select id="active_antibacterial" required><option value="unknown">Unknown</option><option value="no">No</option><option value="yes">Yes</option></select></label>
+<label>History start (hours)<input id="history_start_hour" type="number" min="-24" max="168" step="any" value="-24"><small>Relative to ICU admission</small></label>
+</div>
+<details class="fold"><summary>Precomputed landmark features <span id="raw-count" class="quiet-tag">0 / 25</span></summary>
+<p class="small">Enter original Step 03.1 values when available. Missing values remain missing and are handled by the frozen model. SOFA totals, complete-component scores and lower bounds are distinct. Do not infer unobserved components or use policy-lagged scores here.</p>
+<div class="field-grid advanced" id="raw-fields"></div></details>
+</div>
+<div class="panel-section"><p class="section-label">2 · RECENT ICU MEASUREMENTS</p>
+<h4>Longitudinal timeline CSV</h4><p class="small">Include warning-model measurements and, for priority assessment, integer-hour policy rows. See the <a href="input-guide.html">input guide</a>.</p>
+<div id="dropzone" class="upload"><span class="upload-icon" aria-hidden="true">⇧</span><strong id="upload-title">Drop timeline CSV here</strong><p>Or choose a file. Required columns: time, measurement, value.</p><button type="button" class="btn secondary" id="choose-file">Choose CSV</button><input type="file" id="timeline-file" accept=".csv,text/csv" hidden><small id="file-info">No timeline loaded</small></div>
+<div class="link-row"><a href="data/SAHG_TIME_timeline_template.csv" download>Download template</a><a href="data/feature_dictionary.csv" download>Feature dictionary</a><button type="button" class="link-button" id="demo-btn" disabled>Load demo example</button></div>
+<details class="fold"><summary>Which measurements can I include?</summary><p class="small">Use canonical codes from the template or recognized clinical names. No automatic unit conversion is performed.</p><div id="measurement-list" class="measurement-list"></div></details>
+</div>
+<div class="panel-section form-bottom">
+<label class="check-row"><input type="checkbox" id="units_confirm"><span>I confirm the inputs use the original harmonized study units and supplied values are available at their recorded time. <a href="input-guide.html">Input requirements</a></span></label>
+<button type="submit" class="btn primary run-btn" id="run-btn" disabled>Get SAHG-TIME assessment</button>
+<p id="validation" class="validation" role="status">Loading model assets…</p>
+</div>
+</form>
+<section class="panel result-panel" id="results" aria-live="polite">
+<div class="panel-heading"><h3>Initiation assessment</h3><p>Warning risk and clinical policy priority are distinct.</p></div>
+<div id="result-empty" class="empty-result"><span class="empty-symbol">T</span><h3>Your assessment will appear here</h3><p>Enter the patient context, upload the timeline and run the model.</p></div>
+<div id="result-content" hidden>
+<div class="result-section"><p class="section-label">EARLY WARNING · 6–12 H</p><div class="risk-number" id="risk-value">—</div><p class="small">Calibrated risk of sustained organ dysfunction worsening or death in the study warning window.</p><div class="risk-track" aria-hidden="true"><div id="risk-bar"></div></div><div class="metrics"><div><span>Deep ensemble</span><strong id="risk-deep">—</strong></div><div><span>Gradient boosting</span><strong id="risk-tree">—</strong></div></div><p class="small" id="risk-caution"></p></div>
+<div class="result-section"><p class="section-label">INITIATION PRIORITY · LAG 2 H</p><div class="priority-card" id="priority-card"><span id="priority-label" class="result-tag">—</span><h3 id="policy-status">—</h3><p id="policy-reason">—</p><div class="policy-delta"><span>Targeted policy odds multiplier</span><strong id="policy-delta">—</strong></div></div>
+<dl class="key-values"><div><dt>Haemodynamic / perfusion stress</dt><dd id="domain-a">—</dd></div><div><dt>Progressive organ dysfunction</dt><dd id="domain-b">—</dd></div><div><dt>Lag-2 SOFA-2</dt><dd id="sofa-anchor">—</dd></div><div><dt>Overt-shock proxy</dt><dd id="shock-proxy">—</dd></div><div><dt>Policy anchor (ICU hour)</dt><dd id="anchor-hour">—</dd></div></dl>
+<details class="fold"><summary>Priority rule details</summary><dl class="key-values"><div><dt>Latest MAP in six completed bins</dt><dd id="map-last">—</dd></div><div><dt>Observed bins with MAP below 65</dt><dd id="map-below">—</dd></div><div><dt>SOFA-2 change over 24 h</dt><dd id="sofa-change">—</dd></div><div><dt>Worsening organ domains</dt><dd id="worsening">—</dd></div></dl></details>
+<p class="note">No additional prioritisation does not mean withholding antibiotics. A high priority is not a diagnosis of infection or an individual treatment-effect estimate.</p>
+</div>
+<div class="result-section"><h4>Input audit</h4><dl class="key-values"><div><dt>Observed model variables</dt><dd id="obs-vars">—</dd></div><div><dt>Selected events / eligible events</dt><dd id="obs-events">—</dd></div><div><dt>Provided landmark features</dt><dd id="obs-raw">—</dd></div><div><dt>Future rows excluded</dt><dd id="obs-future">—</dd></div></dl><button type="button" id="download-result" class="btn secondary wide">Download result audit JSON</button></div>
+</div>
+</section></div>
+</section>
+<section class="container explanation"><div class="panel note-panel"><h3>How to interpret the assessment</h3><p>The warning model estimates deterioration risk, not infection probability. The targeted initiation policy uses two prespecified physiological domains in the untreated, SOFA-2 &gt;2, no-overt-shock-proxy population. The odds multiplier describes a stochastic research intervention rather than a binary prescribing rule.</p><p>Research use only. This implementation has been checked against an independent numerical reference; direct PyTorch parity and the upstream unit and landmark mapping require confirmation before clinical use.</p></div></section>
+</main>
+<footer><div class="container footer-row"><div><strong>SAHG-TIME</strong><small>Antibacterial initiation research calculator</small></div><div><a href="input-guide.html">Input guide</a><a href="data/SAHG_TIME_timeline_template.csv" download>CSV template</a></div></div></footer>
+<script type="module" src="assets/app.js"></script>
+</body></html>

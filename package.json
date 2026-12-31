@@ -1,0 +1,1 @@
+{"name":"sahg-time-web","private":true,"type":"module","scripts":{"test":"node tests/selftest.mjs"}}
