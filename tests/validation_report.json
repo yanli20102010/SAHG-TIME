@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "reference": "Independent NumPy float32 warning forward + original sklearn model, synthetic cases only; direct PyTorch unavailable in build environment.",
+  "tolerances": {
+    "preprocess": 0.0001,
+    "deep": 0.00002,
+    "tree": 1e-9,
+    "risk": 0.00002
+  },
+  "results": [
+    {
+      "name": "high",
+      "tabular_max_error": 2.6822084464583895e-7,
+      "event_max_error": 0,
+      "deep_max_error": 1.7751818230660188e-8,
+      "gbm_error": 0,
+      "final_risk_error": 5.1381656603066705e-9,
+      "priority": "HIGH",
+      "selected": 60,
+      "risk": 0.0239206914087059
+    },
+    {
+      "name": "low",
+      "tabular_max_error": 2.6822084464583895e-7,
+      "event_max_error": 0,
+      "deep_max_error": 6.691746733122894e-9,
+      "gbm_error": 0,
+      "final_risk_error": 9.550720769802012e-10,
+      "priority": "LOW",
+      "selected": 60,
+      "risk": 0.024487752820641747
+    },
+    {
+      "name": "intermediate",
+      "tabular_max_error": 2.6822084464583895e-7,
+      "event_max_error": 0,
+      "deep_max_error": 2.9269589044145228e-9,
+      "gbm_error": 0,
+      "final_risk_error": 9.082031203477836e-10,
+      "priority": "INTERMEDIATE",
+      "selected": 60,
+      "risk": 0.02414152216622964
+    },
+    {
+      "name": "missing_raw",
+      "tabular_max_error": 2.6822084464583895e-7,
+      "event_max_error": 0,
+      "deep_max_error": 1.0588817586643096e-8,
+      "gbm_error": 0,
+      "final_risk_error": 2.057538119049074e-9,
+      "priority": "UNKNOWN",
+      "selected": 58,
+      "risk": 0.02475588575206317
+    },
+    {
+      "name": "event_cap",
+      "tabular_max_error": 4.76837158203125e-7,
+      "event_max_error": 0.0000152587890625,
+      "deep_max_error": 8.090341618860464e-9,
+      "gbm_error": 0,
+      "final_risk_error": 1.4430183020719412e-9,
+      "priority": "HIGH",
+      "selected": 1024,
+      "risk": 0.07349745445223624
+    }
+  ]
+}
