@@ -1,16 +1,20 @@
 // Pure browser implementation of frozen Step 04 V3 preprocessing.
+import {measurementError} from './quality.js';
 export const POLICY_FIELDS=['policy_map','policy_sofa2_total','policy_sofa2_resp','policy_sofa2_hemostasis','policy_sofa2_liver','policy_sofa2_cardio','policy_sofa2_brain','policy_sofa2_kidney','policy_vasoactive_present'];
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const numeric=v=>v===null||v===undefined||String(v).trim()===''?null:(Number.isFinite(Number(v))?Number(v):null);
 const f32=Math.fround;
 export function parseCSV(text){
   text=String(text).replace(/^\uFEFF/,'');
-  const rows=[];let row=[],cell='',quoted=false;
+  const rows=[];let row=[],cell='',quoted=false,closedQuote=false;
   for(let i=0;i<text.length;i++){
     const c=text[i];
-    if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"')quoted=false;else cell+=c;}
-    else if(c==='"'&&cell==='')quoted=true;else if(c===','){row.push(cell);cell='';}
-    else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell='';}else if(c!=='\r')cell+=c;
+    if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"'){quoted=false;closedQuote=true;}else cell+=c;}
+    else if(c===','){row.push(cell);cell='';closedQuote=false;}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell='';closedQuote=false;}
+    else if(closedQuote)throw Error('Unexpected text after a quoted CSV field.');
+    else if(c==='"'){if(cell!=='')throw Error('Unexpected quote in an unquoted CSV field.');quoted=true;}
+    else cell+=c;
   }
   if(quoted)throw Error('Unclosed CSV quote.');
   if(cell!==''||row.length){row.push(cell);rows.push(row);}
@@ -20,13 +24,15 @@ export function parseTimeline(text,meta){
   const rows=parseCSV(text);
   if(!rows.length)throw Error('Empty CSV.');
   const h=rows.shift().map(x=>x.trim().toLowerCase()),i=h.indexOf('time_from_icu_admission_hours'),j=h.indexOf('measurement'),k=h.indexOf('value');
-  if([i,j,k].some(v=>v<0))throw Error('Required columns: time_from_icu_admission_hours, measurement, value.');
-  const accepted=new Set([...meta.vocabulary,...POLICY_FIELDS]),aliases=meta.aliases||{},events=[],ignored=new Set();let blanks=0;
+  if(h.length!==3||new Set(h).size!==3||[i,j,k].some(v=>v<0))throw Error('CSV must have exactly these three columns: time_from_icu_admission_hours, measurement, value.');
+  const accepted=new Set([...meta.vocabulary,...POLICY_FIELDS]),aliases=meta.aliases||{},events=[],ignored=new Set(),policyBins=new Map();let blanks=0;
+  const decimal=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
   for(let n=0;n<rows.length;n++){
-    const r=rows[n],key=(r[j]??'').trim().toLowerCase(),a=(r[i]??'').trim(),b=(r[k]??'').trim();
+    const r=rows[n];if(r.length!==h.length)throw Error('Incorrect column count on CSV row '+(n+2)+'.');
+    const key=(r[j]??'').trim().toLowerCase(),a=(r[i]??'').trim(),b=(r[k]??'').trim();
     if(!a||!b||!key){blanks++;continue;}
     const t=numeric(a),v=numeric(b);
-    if(t===null||v===null)throw Error('Invalid numeric measurement on CSV row '+(n+2)+'. Leave unknowns blank.');
+    if(!decimal.test(a)||!decimal.test(b)||t===null||v===null||!Number.isFinite(f32(t*60))||!Number.isFinite(f32(v)))throw Error('Invalid numeric measurement on CSV row '+(n+2)+'. Leave unknowns blank.');
     const name=Object.hasOwn(aliases,key)?aliases[key]:key;
     if(!accepted.has(name)){ignored.add(key);continue;}
     if(name.startsWith('policy_')){
@@ -34,7 +40,8 @@ export function parseTimeline(text,meta){
       if(name==='policy_vasoactive_present'&&![0,1].includes(v))throw Error('Policy vasoactive status must be 0 or 1, or blank.');
       if(name.startsWith('policy_sofa2_')&&(!Number.isInteger(v)||v<0||v>(name==='policy_sofa2_total'?24:4)))throw Error('Invalid SOFA-2 score on CSV row '+(n+2));
       if(name==='policy_map'&&v<=0)throw Error('Policy MAP must be positive.');
-    }
+      const bin=name+'@'+t;if(policyBins.has(bin)&&policyBins.get(bin)!==v)throw Error('Conflicting duplicate hourly policy measurement: '+bin+' (CSV row '+(n+2)+').');policyBins.set(bin,v);
+    }else{const issue=measurementError(name,v);if(issue)throw Error('CSV row '+(n+2)+' ('+name+'): '+issue+'.');}
     events.push({t,name,v});
   }
   if(ignored.size)throw Error('Unknown measurement(s): '+[...ignored].slice(0,8).join(', ')+'. Use canonical template names.');

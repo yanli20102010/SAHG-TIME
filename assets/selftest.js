@@ -1,4 +1,4 @@
-import {prepare,assessPriority,parseTimeline} from './preprocess.js';
+import {prepare,assessPriority,parseTimeline} from './preprocess.js?v=2';
 import {infer} from './inference.js';
 function assert(ok,msg){if(!ok)throw Error('Self-test: '+msg);}
 function maxAbs(a,b){assert(a.length===b.length,'dimension mismatch');return a.reduce((m,x,i)=>Math.max(m,Math.abs(x-b[i])),0);}
