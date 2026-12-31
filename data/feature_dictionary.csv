@@ -1,0 +1,120 @@
+﻿measurement,display_name,role,units_or_encoding
+adh_rate,adh_rate (verify source definition),warning event,Original Step_02_1 harmonized unit; no automatic conversion
+alb,Serum albumin,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+alp,Alkaline phosphatase,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+alt,Alanine aminotransferase,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+ast,Aspartate aminotransferase,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+be,Base excess,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+bicar,Bicarbonate,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+bili,Total bilirubin,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+bili_dir,Direct bilirubin,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+bnd,bnd (verify source definition),warning event,Original Step_02_1 harmonized unit; no automatic conversion
+bun,Blood urea nitrogen,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+ca,Total calcium,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+cai,Ionized calcium,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+cl,Chloride,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+crea,Creatinine,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+crp,C-reactive protein,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+dbp,Diastolic blood pressure,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+delirium_med,delirium_med (verify source definition),warning event,Original Step_02_1 harmonized unit; no automatic conversion
+dobu_rate,Dobutamine infusion rate,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+dopa_rate,Dopamine infusion rate,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+ecmo_any,ECMO indicator,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+egcs,GCS eye score,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+epi_rate,Epinephrine infusion rate,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+etco2,End-tidal carbon dioxide,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+fgn,fgn (verify source definition),warning event,Original Step_02_1 harmonized unit; no automatic conversion
+fio2,Fraction of inspired oxygen,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+gcs,Glasgow Coma Scale,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+glu,Glucose,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+hct,Hematocrit,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+hgb,Hemoglobin,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+hr,Heart rate,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+inr_pt,International normalized ratio,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+k,Potassium,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+lact,Lactate,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+lymph,Lymphocytes,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+map,Mean arterial pressure,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+mch,Mean corpuscular hemoglobin,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+mchc,Mean corpuscular hemoglobin concentration,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+mcv,Mean corpuscular volume,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+mech_vent,Mechanical ventilation,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+mg,Magnesium,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+mgcs,GCS motor score,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+na,Sodium,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+neut,Neutrophils,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+news,National Early Warning Score,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+niv,Non-invasive ventilation,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+norepi_equiv,Norepinephrine-equivalent dose,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+norepi_rate,Norepinephrine infusion rate,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+pafi,PaO2/FiO2 ratio,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+pco2,PaCO2,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+ph,pH,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+phos,Phosphate,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+plt,Platelet count,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+po2,PaO2,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+pt,Prothrombin time,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+ptt,Partial thromboplastin time,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+qsofa,qSOFA,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+rass,Richmond Agitation-Sedation Scale,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+rbc,Red blood cell count,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+rdw,Red cell distribution width,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+resp,Respiratory rate,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+rrt_active,Renal replacement therapy active,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+rrt_present,Renal replacement therapy present,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+safi,SpO2/FiO2 ratio,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+sbp,Systolic blood pressure,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+sedation_ind,Sedation indicator,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+sirs,SIRS score,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+sofa,SOFA score (original sparse concept),warning event,Original Step_02_1 harmonized unit; no automatic conversion
+sofa_cardio,SOFA cardiovascular component,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+sofa_coag,SOFA coagulation component,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+sofa_liver,SOFA liver component,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+sofa_renal,SOFA renal component,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+sofa_resp,SOFA respiratory component,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+spo2,Peripheral oxygen saturation,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+supp_o2,Supplemental oxygen,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+temp,Body temperature,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+tracheostomy,Tracheostomy,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+urine,Urine output,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+urine24,24-hour urine output,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+vaso_ind,Vasoactive support indicator,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+vent_ind,Ventilation indicator,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+vgcs,GCS verbal score,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+wbc,White blood cell count,warning event,Original Step_02_1 harmonized unit; no automatic conversion
+policy_map,Hourly MAP (mmHg),strict lag-2 priority,mmHg
+policy_sofa2_total,Hourly SOFA-2 total (points),strict lag-2 priority,SOFA-2 points
+policy_sofa2_resp,SOFA-2 respiratory component (0–4),strict lag-2 priority,SOFA-2 points
+policy_sofa2_hemostasis,SOFA-2 hemostasis component (0–4),strict lag-2 priority,SOFA-2 points
+policy_sofa2_liver,SOFA-2 liver component (0–4),strict lag-2 priority,SOFA-2 points
+policy_sofa2_cardio,SOFA-2 cardiovascular component (0–4),strict lag-2 priority,SOFA-2 points
+policy_sofa2_brain,SOFA-2 brain component (0–4),strict lag-2 priority,SOFA-2 points
+policy_sofa2_kidney,SOFA-2 kidney component (0–4),strict lag-2 priority,SOFA-2 points
+policy_vasoactive_present,Hourly vasoactive support (0/1),strict lag-2 priority,0/1
+age,age,precomputed landmark (form),Original Step_03_1 definition
+decision_hour,decision_hour,precomputed landmark (form),Original Step_03_1 definition
+sofa1_at_landmark,sofa1_at_landmark,precomputed landmark (form),Original Step_03_1 definition
+sofa1_lower_bound_at_landmark,sofa1_lower_bound_at_landmark,precomputed landmark (form),Original Step_03_1 definition
+sofa1_complete_at_landmark,sofa1_complete_at_landmark,precomputed landmark (form),Original Step_03_1 definition
+sofa1_is_lower_bound_at_landmark,sofa1_is_lower_bound_at_landmark,precomputed landmark (form),Original Step_03_1 definition
+sofa1_observed_components_at_landmark,sofa1_observed_components_at_landmark,precomputed landmark (form),Original Step_03_1 definition
+sofa1_24h_ago,sofa1_24h_ago,precomputed landmark (form),Original Step_03_1 definition
+sofa1_change_24h,sofa1_change_24h,precomputed landmark (form),Original Step_03_1 definition
+sofa1_recent24_max,sofa1_recent24_max,precomputed landmark (form),Original Step_03_1 definition
+sofa1_recent24_min,sofa1_recent24_min,precomputed landmark (form),Original Step_03_1 definition
+sofa2_at_landmark,sofa2_at_landmark,precomputed landmark (form),Original Step_03_1 definition
+sofa2_lower_bound_at_landmark,sofa2_lower_bound_at_landmark,precomputed landmark (form),Original Step_03_1 definition
+sofa2_complete_at_landmark,sofa2_complete_at_landmark,precomputed landmark (form),Original Step_03_1 definition
+sofa2_is_lower_bound_at_landmark,sofa2_is_lower_bound_at_landmark,precomputed landmark (form),Original Step_03_1 definition
+sofa2_observed_components_at_landmark,sofa2_observed_components_at_landmark,precomputed landmark (form),Original Step_03_1 definition
+sofa2_24h_ago,sofa2_24h_ago,precomputed landmark (form),Original Step_03_1 definition
+sofa2_change_24h,sofa2_change_24h,precomputed landmark (form),Original Step_03_1 definition
+sofa2_recent24_max,sofa2_recent24_max,precomputed landmark (form),Original Step_03_1 definition
+sofa2_recent24_min,sofa2_recent24_min,precomputed landmark (form),Original Step_03_1 definition
+recent24_score_observed_hours,recent24_score_observed_hours,precomputed landmark (form),Original Step_03_1 definition
+sofa_history_available,sofa_history_available,precomputed landmark (form),Original Step_03_1 definition
+physiology_history_available,physiology_history_available,precomputed landmark (form),Original Step_03_1 definition
+physiology_history_available_proxy,physiology_history_available_proxy,precomputed landmark (form),Original Step_03_1 definition
+physiology_history_available_exact,physiology_history_available_exact,precomputed landmark (form),Original Step_03_1 definition
+physiology_observed_hours_full_history,physiology_observed_hours_full_history,precomputed landmark (form),Original Step_03_1 definition
+physiology_observed_hours_recent24,physiology_observed_hours_recent24,precomputed landmark (form),Original Step_03_1 definition
