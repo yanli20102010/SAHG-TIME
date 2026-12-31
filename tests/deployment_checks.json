@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "model_sha256_assets_verified": 7,
+  "model_files_byte_identical": true,
+  "inference_js_byte_identical": true,
+  "html_ids_unique": true,
+  "relative_assets_exist": true,
+  "actual_v2_browser_rendering_tested": false,
+  "original_pytorch_parity_tested": false
+}

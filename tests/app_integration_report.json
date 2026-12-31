@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "test_count": 16,
+  "method": "Node DOM integration, no visual browser rendering",
+  "results": [
+    {
+      "name": "Original demo, model SHA-256, startup, risk, policy and audit",
+      "status": "PASS"
+    },
+    {
+      "name": "Active therapy scope display is not high priority; old result hidden",
+      "status": "PASS"
+    },
+    {
+      "name": "Unknown therapy shows indeterminate status only",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid landmark cannot be submitted",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid component count and availability flag blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "Cross-field score consistency enforced",
+      "status": "PASS"
+    },
+    {
+      "name": "Decision-hour change clears stale covariates and context",
+      "status": "PASS"
+    },
+    {
+      "name": "Changed history invalidates prior landmark values",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid CSV fails closed and its error persists after form edits",
+      "status": "PASS"
+    },
+    {
+      "name": "Sparse history requires explicit review; changed input invalidates acknowledgement",
+      "status": "PASS"
+    },
+    {
+      "name": "Future-only CSV cannot be submitted",
+      "status": "PASS"
+    },
+    {
+      "name": "Out-of-clipping-range observation prompts review without changing model clipping",
+      "status": "PASS"
+    },
+    {
+      "name": "Independent low-priority CSV import, no additional prioritisation",
+      "status": "PASS"
+    },
+    {
+      "name": "Late CSV load cannot overwrite a newer demo",
+      "status": "PASS"
+    },
+    {
+      "name": "Input change during scheduled inference cancels stale assessment",
+      "status": "PASS"
+    },
+    {
+      "name": "Recovery to normal demo after all errors",
+      "status": "PASS"
+    }
+  ]
+}

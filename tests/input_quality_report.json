@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "test_count": 30,
+  "results": [
+    {
+      "name": "All 25 precomputed landmarks have explicit input constraints",
+      "status": "PASS"
+    },
+    {
+      "name": "Valid original demo landmarks and all-missing values",
+      "status": "PASS"
+    },
+    {
+      "name": "Landmark cross-field consistency",
+      "status": "PASS"
+    },
+    {
+      "name": "Normal synthetic CSV retains probability and priority",
+      "status": "PASS"
+    },
+    {
+      "name": "Low priority CSV with unchanged warning prediction",
+      "status": "PASS"
+    },
+    {
+      "name": "Intermediate priority CSV with unchanged warning prediction",
+      "status": "PASS"
+    },
+    {
+      "name": "High priority CSV with unchanged warning prediction",
+      "status": "PASS"
+    },
+    {
+      "name": "Shock exclusion",
+      "status": "PASS"
+    },
+    {
+      "name": "SOFA-2 = 2 boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "Current therapy and no longer in ICU exclusions",
+      "status": "PASS"
+    },
+    {
+      "name": "Negative HR",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid policy SOFA",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid policy component",
+      "status": "PASS"
+    },
+    {
+      "name": "Fractional policy hour",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid policy support",
+      "status": "PASS"
+    },
+    {
+      "name": "Conflicting policy bins",
+      "status": "PASS"
+    },
+    {
+      "name": "Unknown measurement",
+      "status": "PASS"
+    },
+    {
+      "name": "FiO2 fraction",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid active indicator",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid score",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid saturation",
+      "status": "PASS"
+    },
+    {
+      "name": "Float overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Nondecimal encoding",
+      "status": "PASS"
+    },
+    {
+      "name": "Signed BE and RASS, measured zero, blank, and quoted CSV",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid CSV shape and quotes",
+      "status": "PASS"
+    },
+    {
+      "name": "Future rows and missing values do not affect model prediction",
+      "status": "PASS"
+    },
+    {
+      "name": "Future-only timeline rejected by no eligible event guard",
+      "status": "PASS"
+    },
+    {
+      "name": "Single stale measurement prompts explicit input-quality review",
+      "status": "PASS"
+    },
+    {
+      "name": "Outside training clipping bounds flagged, not used as clinical normal limits",
+      "status": "PASS"
+    },
+    {
+      "name": "Demo coverage audit",
+      "status": "PASS"
+    }
+  ]
+}
